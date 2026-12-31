@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aik sawaal hai…</title>
+<meta name="claude:search" content="A small proposal website in Roman Urdu. The visitor reads a short message and answers Yes or No; the No button keeps moving away, and Yes reveals a celebration.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#3b0d2e;--ink:#fff1f4;--rose:#ff7a9c;--gold:#ffd27a;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Quicksand,sans-serif;text-align:center;overflow:hidden;display:flex;align-items:center;justify-content:center}
+main{padding:24px;max-width:28rem}
+.heart{font-size:5rem;color:var(--rose);transition:transform .3s;line-height:1}
+h1{font-size:2.2rem;line-height:1.2;font-weight:600}
+p{font-size:1.15rem;line-height:1.6}
+button{font:600 1.1rem Quicksand,sans-serif;border:0;border-radius:99px;padding:14px 30px;margin:8px;cursor:pointer}
+#yes{background:var(--rose);color:#2a0620;transition:transform .2s}
+#no{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+[hidden]{display:none}
+#o button{background:var(--gold);color:#2a0620}
+.in{animation:in .7s ease both}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.95)}}
+.heart{animation:beat 1.2s infinite}
+@keyframes beat{15%{scale:1.2}30%{scale:1}}
+.fl{position:fixed;bottom:-2em;color:var(--rose);opacity:.6;pointer-events:none;animation:up 7s linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){.in,.heart{animation:none}.fl{display:none}}
+body{color:#fff;transition:background .8s}
+.heart,.fl{color:#ff5c8a}
+#o button,#yes{background:#ffe08a;color:#1c0412}
+#o button:active,#yes:active{scale:.93}
+.big{font-size:9rem;text-shadow:0 0 40px #ff5c8a}
+.love{font-size:3rem;color:#ffe08a;animation:in 1.2s ease both,glow 2s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 28px #ff5c8a}}
+h1,p,#o button{animation:in .8s ease both}
+p{animation-delay:.2s}
+#o button:nth-child(2){animation-delay:.3s}
+@media(prefers-reduced-motion:reduce){h1,p,button,.love{animation:none!important}}
+h1,.love{font-family:'Dancing Script',cursive;font-size:2.5rem}
+.love{font-size:3.4rem}
+h1,p{animation:none}
+.w{display:inline-block;animation:in .6s ease both}
+@media(prefers-reduced-motion:reduce){.w{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="s"><div class="heart">♥</div><h1 id="q"></h1><div id="o"></div></section>
+<section id="f" hidden>
+<div class="heart" id="h">♥</div>
+<h1 id="t">Rabbiya, will you be my valentine?</h1>
+<p id="m">Naya saal aa raha hai, aur main isay aap ke saath shuru karna chahta hoon. Jab se aap meri zindagi mein aayi hain, har aam din khaas lagne laga hai.</p>
+<div id="b"><button id="yes">Haan ♥</button><button id="no">Nahi</button></div>
+</section>
+<section id="l" hidden><div class="heart big">💞</div><h1 class="love">I love you, Rabbiya</h1><p>Aaj, kal aur hamesha, sirf aap.</p></section>
+</main>
+<script>
+var yes=document.getElementById('yes'),no=document.getElementById('no'),n=0;
+var lines=['Pakka?','Soch lo!','Dil toot jayega','Aik baar aur socho'];
+function dodge(){
+ n++;
+ no.textContent=lines[(n-1)%lines.length];
+ yes.style.transform='scale('+Math.min(1+n*.1,1.5)+')';
+ if(n>5){no.style.display='none';return}
+ no.style.position='fixed';
+ no.style.left=(5+Math.random()*50)+'%';
+ no.style.top=(8+Math.random()*78)+'%';
+}
+no.addEventListener('click',dodge);
+no.addEventListener('mouseenter',dodge);
+yes.addEventListener('click',function(){
+ document.getElementById('t').textContent='Yaaay, Rabbiya! ♥';
+ document.getElementById('m').textContent='Happy New Year, meri pyari Valentine. Aap meri sab se haseen dua hain.';
+ document.getElementById('b').remove();no.remove();
+ document.getElementById('h').style.transform='scale(1.6)';
+});
+var S=[
+['Rabbiya, aap ke liye dil se kuch likha hai. Kya aap dekhengi?',['Ji, zaroor']],
+['Pehle yeh bataiye, aaj aap ka dil kaisa hai?',['Bohat khush','Aap ko dekh kar acha']],
+['Aap ki muskurahat meri duniya ki sab se haseen roshni hai.',['Aww, aage']],
+['Sach bataiye, kabhi aap ko meri yaad aati hai?',['Ji haan','Har roz']],
+['Aap ki aawaz sun loon to har thakan phool ban jati hai.',['Phir?']],
+['Hum dono mein zyada pyara kaun hai?',['Aap','Zahir hai, aap']],
+['Aap meri dua bhi hain, aur dua ka jawab bhi.',['Aage sunaiye']],
+['Agar aaj aap paas hotin, to hum kya karte?',['Chandni mein walk','Chai aur dheron baatein']],
+['Is saal ka sab se khoobsurat tohfa mujhe aap ki soorat mein mila.',['Aur naye saal mein?']],
+['Naye saal ki har subah aap ke naam karna chahta hoon. Aik aakhri sawaal hai…',['Poochiye']]
+],i=0;
+function show(){
+ if(i==S.length){document.getElementById('s').hidden=true;document.getElementById('f').hidden=false;document.getElementById('f').className='in';pg('f');return}
+ color(i);
+ document.getElementById('q').textContent=S[i][0];
+ words(document.getElementById('q'));
+ document.querySelector('#s .heart').textContent=['💌','😊','🌸','🥺','🎶','🙈','🤲','🌙','🎁','💍'][i];
+ var c=document.getElementById('s');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
+ var o=document.getElementById('o');o.innerHTML='';
+ S[i][1].forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){i++;show()};o.appendChild(b)});
+}
+var C=['#3b0d2e','#1f1147','#4a0719','#0b2545','#3d0a4f'];
+function words(el){var t=el.textContent.split(' ');el.textContent='';t.forEach(function(w,n){var x=document.createElement('span');x.className='w';x.textContent=w;x.style.animationDelay=n*.12+'s';el.append(x,' ')})}
+function pg(id){document.querySelectorAll('#'+id+' h1,#'+id+' p').forEach(words)}
+function color(k){document.body.style.background=C[k%C.length]}
+show();
+function fl(){var e=document.createElement('span');e.className='fl';e.textContent=['♥','💖','🌹','✨','💕','🦋'][Math.floor(Math.random()*6)];e.style.left=Math.random()*95+'%';e.style.fontSize=(1+Math.random()*2)+'rem';document.body.appendChild(e);setTimeout(function(){e.remove()},7000)}
+setInterval(fl,600);
+yes.addEventListener('click',function(){for(var k=0;k<40;k++)setTimeout(fl,k*70);
+color(2);
+document.getElementById('h').textContent='🥰';pg('f');
+var b=document.createElement('button');b.textContent='Aik aur baat ♥';b.style.cssText='background:#ffe08a;color:#1c0412';
+b.onclick=function(){document.getElementById('f').hidden=true;var l=document.getElementById('l');l.hidden=false;l.className='in';color(4);pg('l');for(var k=0;k<40;k++)setTimeout(fl,k*60)};
+document.getElementById('f').appendChild(b)});
+</script>
+</body>
+</html>
